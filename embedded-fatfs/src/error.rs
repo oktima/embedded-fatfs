@@ -32,11 +32,13 @@ pub enum Error<T> {
     UnsupportedFileNameCharacter,
 }
 
-impl<T: Debug> IoError for Error<T> {
+impl<T: Debug + core::fmt::Display> IoError for Error<T> {
     fn kind(&self) -> ErrorKind {
         ErrorKind::Other
     }
 }
+
+impl<T: Debug + core::fmt::Display> core::error::Error for Error<T> {}
 
 impl<T: IoError> From<T> for Error<T> {
     fn from(error: T) -> Self {
@@ -76,17 +78,6 @@ impl<T: core::fmt::Display> core::fmt::Display for Error<T> {
             Error::NotFound => write!(f, "No such file or directory"),
             Error::AlreadyExists => write!(f, "File or directory already exists"),
             Error::CorruptedFileSystem => write!(f, "Corrupted file system"),
-        }
-    }
-}
-
-#[cfg(feature = "std")]
-impl<T: std::error::Error + 'static> std::error::Error for Error<T> {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        if let Error::Io(io_error) = self {
-            Some(io_error)
-        } else {
-            None
         }
     }
 }

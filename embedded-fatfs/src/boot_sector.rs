@@ -978,6 +978,14 @@ mod tests {
             }
         }
 
+        impl core::error::Error for Dummy {}
+
+        impl core::fmt::Display for Dummy {
+            fn fmt(&self, _f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                Ok(())
+            }
+        }
+
         let bytes_per_sector = 512_u16;
         // test all partition sizes from 1MB to 2TB (u32::MAX sectors is 2TB - 1 for 512 byte sectors)
         let mut total_sectors_vec = Vec::new();
