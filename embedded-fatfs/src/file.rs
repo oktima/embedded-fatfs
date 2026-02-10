@@ -209,7 +209,7 @@ impl<'a, IO: ReadWriteSeek, TP, OCC> File<'a, IO, TP, OCC> {
         }
     }
 
-    fn size(&self) -> Option<u32> {
+    pub fn size(&self) -> Option<u32> {
         match self.context.entry {
             Some(ref e) => e.inner().size(),
             None => None,
